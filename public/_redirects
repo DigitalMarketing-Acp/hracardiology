@@ -1,0 +1,5 @@
+/about-us        /about    301
+/contact-us      /contact  301
+/appointment     /contact  301
+/services/*      /:splat   301
+/*               /index.html  200

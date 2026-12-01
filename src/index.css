@@ -1,0 +1,112 @@
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #103b5c;
+  --color-navy-900: #0b2a42;
+  --color-ink: #1b2b38;
+  --color-muted: #4a5d6c;
+  --color-paper: #fafbfc;
+  --color-mist: #edf4f8;
+  --color-line: #d5e2ea;
+  --color-teal: #167d8d;
+  --color-teal-text: #0f6572;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --radius-card: 16px;
+  --shadow-soft: 0 1px 2px rgb(16 59 92 / 0.06), 0 6px 18px rgb(16 59 92 / 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible { outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
+  .section { padding-block: 3.5rem; }
+  @media (min-width: 1024px) { .section { padding-block: 5rem; } }
+  .eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--color-teal-text);
+  }
+  .card {
+    background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-teal) 45%, var(--color-line));
+    box-shadow: 0 2px 4px rgb(16 59 92 / 0.06), 0 18px 40px rgb(22 125 141 / 0.16);
+  }
+  .gradient-text {
+    background: linear-gradient(100deg, var(--color-navy) 0%, var(--color-teal) 70%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-bg {
+    background:
+      radial-gradient(60% 60% at 85% 10%, rgb(22 125 141 / 0.16), transparent 70%),
+      radial-gradient(50% 50% at 5% 90%, rgb(16 59 92 / 0.10), transparent 70%),
+      var(--color-paper);
+  }
+  .hero-dark {
+    background:
+      radial-gradient(55% 70% at 88% 0%, rgb(22 125 141 / 0.55), transparent 70%),
+      radial-gradient(45% 60% at 0% 100%, rgb(95 212 227 / 0.18), transparent 70%),
+      linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy) 60%, #0f5568 100%);
+  }
+  .glass { background: rgb(250 251 252 / 0.72); backdrop-filter: saturate(180%) blur(14px); }
+  .ecg-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ecg 3.5s ease-out .3s forwards; }
+  .float-slow { animation: floaty 6s ease-in-out infinite; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+  .reveal.in { opacity: 1; transform: none; transition-delay: 0ms; transition-property: opacity, transform, box-shadow, border-color; transition-duration: .3s; }
+  .reveal.in.card:hover { transform: translateY(-4px); }
+  .h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+  .lead { font-size: 1.2rem; color: var(--color-muted); }
+}
+
+@keyframes ecg { to { stroke-dashoffset: 0; } }
+@keyframes floaty { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .ecg-draw path { stroke-dashoffset: 0; }
+  .card:hover { transform: none; }
+}
