@@ -6,8 +6,21 @@ import path from "node:path";
 // Force Chrome (instead of the system default browser) for server.open
 process.env.BROWSER = "chrome";
 
+const base = process.env.VITE_BASE ?? "/";
+
+// Prefix hard-coded "/images/..." paths with the deploy base (e.g. GitHub Pages sub-path)
+const prefixImages = {
+  name: "prefix-images",
+  enforce: "pre" as const,
+  transform(code: string, id: string) {
+    if (base === "/" || !/\/src\/.*\.(tsx?|jsx?)$/.test(id.replace(/\\/g, "/"))) return null;
+    return code.replace(/(["'])\/images\//g, `$1${base}images/`);
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base,
+  plugins: [prefixImages, react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   server: { port: 5173, open: true },
 });
