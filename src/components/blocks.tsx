@@ -46,17 +46,17 @@ export function CtaBand({
   return (
     <section aria-labelledby="cta-title" className="on-dark relative overflow-hidden bg-navy text-white">
       <EcgLine className="pointer-events-none absolute inset-x-0 top-1/2 h-24 w-full -translate-y-1/2 text-white/[0.07]" />
-      <div className={`wrap relative grid gap-10 py-14 lg:py-16 ${showLocation ? "lg:grid-cols-[1.3fr_1fr] lg:items-center" : ""}`}>
+      <div className={`wrap relative grid gap-5 py-8 sm:gap-10 sm:py-14 lg:py-16 ${showLocation ? "lg:grid-cols-[1.3fr_1fr] lg:items-center" : ""}`}>
         <div>
           <h2 id="cta-title" className="h2 !text-white">{title}</h2>
-          <p className="mt-4 max-w-xl text-lg text-white/85">{text}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Btn to="/contact#appointment" variant="light">Request an Appointment</Btn>
-            <Btn href={site.phoneHref} variant="outline-light"><Phone /> Call {site.phone}</Btn>
+          <p className="mt-2 max-w-xl text-base sm:mt-4 sm:text-lg text-white/85">{text}</p>
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:gap-3">
+            <Btn to="/contact#appointment" variant="light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]">Request an Appointment</Btn>
+            <Btn href={site.phoneHref} variant="outline-light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]"><Phone /> Call {site.phone}</Btn>
           </div>
         </div>
         {showLocation && (
-          <div className="rounded-2xl border border-white/20 bg-white/5 p-6">
+          <div className="rounded-2xl border border-white/20 bg-white/5 p-4 sm:p-6">
             <h3 className="font-sans text-sm font-bold uppercase tracking-widest !text-white/80">Our office</h3>
             <p className="mt-3 flex gap-3 text-lg">
               <Pin className="mt-1.5 h-5 w-5 shrink-0" />
@@ -73,13 +73,13 @@ export function CtaBand({
   );
 }
 
-export function Breadcrumb({ items }: { items: { label: string; to?: string }[] }) {
+export function Breadcrumb({ items, dark = false }: { items: { label: string; to?: string }[]; dark?: boolean }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-base">
-      <ol className="flex flex-wrap items-center gap-x-2 text-muted">
+    <nav aria-label="Breadcrumb" className="text-sm sm:text-base">
+      <ol className={`flex flex-wrap items-center gap-x-2 ${dark ? "text-white/80" : "text-muted"}`}>
         {items.map((it, i) => (
           <li key={it.label} className="flex items-center gap-2">
-            {it.to ? <Link to={it.to} className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline">{it.label}</Link> : <span aria-current="page">{it.label}</span>}
+            {it.to ? <Link to={it.to} className={`inline-flex min-h-[44px] items-center font-bold ${dark ? "text-white" : "text-navy"} underline-offset-4 hover:underline`}>{it.label}</Link> : <span aria-current="page">{it.label}</span>}
             {i < items.length - 1 && <span aria-hidden="true">/</span>}
           </li>
         ))}

@@ -124,9 +124,9 @@ export function Heading({
 }: { eyebrow?: string; title: string; intro?: ReactNode; center?: boolean; id?: string }) {
   return (
     <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow mb-2 sm:mb-3">{eyebrow}</p>}
       <h2 id={id} className="h2">{title}</h2>
-      {intro && <p className="lead mt-4">{intro}</p>}
+      {intro && <p className="lead mt-3 sm:mt-4">{intro}</p>}
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { getService, services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { usePageMeta } from "@/lib/seo";
-import { Btn, Check, EmergencyNote, Heading, IconTile, Phone, Reveal } from "@/components/ui";
+import { Btn, Check, EcgLine, EmergencyNote, Heading, IconTile, Phone, Reveal } from "@/components/ui";
 import { Breadcrumb, CtaBand, Faq } from "@/components/blocks";
 import NotFound from "./NotFound";
 
@@ -39,36 +39,40 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <section aria-labelledby="svc-title" className="bg-mist">
-        <div className="wrap pb-12 pt-4 lg:pb-16">
-          <Breadcrumb items={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: s.title }]} />
-          <div className="mt-4 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <section aria-labelledby="svc-title" className="on-dark hero-dark relative overflow-hidden text-white">
+        <EcgLine className="ecg-draw pointer-events-none absolute inset-x-0 top-1/2 h-16 w-full -translate-y-1/2 text-[#5fd4e3]/30 sm:-left-10 sm:right-auto sm:h-24 sm:w-[120%] sm:text-[#5fd4e3]/45" />
+        <div className="wrap relative pb-8 pt-2 sm:pb-12 lg:pb-16">
+          <Breadcrumb dark items={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: s.title }]} />
+          <div className="mt-2 grid items-center gap-5 sm:mt-4 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div>
-              <div className="flex items-center gap-4"><IconTile name={s.icon} /><p className="eyebrow">Heart rhythm service</p></div>
-              <h1 id="svc-title" className="mt-5 text-[clamp(2.1rem,4.4vw,3.1rem)]">{s.title}</h1>
-              <p className="lead mt-4">{s.tagline}</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Btn to="/contact#appointment">Request an Appointment</Btn>
-                <Btn href={site.phoneHref} variant="secondary"><Phone /> Call {site.phone}</Btn>
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-white/90">
+                <span className="beat h-2 w-2 rounded-full bg-[#5fd4e3]" aria-hidden="true" />
+                Heart rhythm service
+              </p>
+              <h1 id="svc-title" className="mt-4 text-[clamp(1.8rem,4.4vw,3.1rem)] leading-tight sm:mt-5 !text-white">{s.title}</h1>
+              <p className="mt-3 max-w-xl text-base text-white/85 sm:mt-4 sm:text-[1.2rem]">{s.tagline}</p>
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:gap-3">
+                <Btn to="/contact#appointment" variant="light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]">Request an Appointment</Btn>
+                <Btn href={site.phoneHref} variant="outline-light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]"><Phone /> Call {site.phone}</Btn>
               </div>
             </div>
-            <img src={s.image} width={1000} height={667} alt={s.imageAlt} fetchPriority="high" className="aspect-[3/2] w-full rounded-[20px] border border-line object-cover shadow-[0_12px_32px_rgb(16_59_92/0.12)]" />
+            <img src={s.image} width={1000} height={667} alt={s.imageAlt} fetchPriority="high" className="relative aspect-[16/9] w-full rounded-[20px] border border-white/30 object-cover shadow-[0_20px_40px_rgb(0_0_0/0.3)] sm:aspect-[3/2]" />
           </div>
         </div>
       </section>
 
-      <div className="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14 lg:py-16">
-        <div className="min-w-0 space-y-14">
+      <div className="wrap grid gap-8 py-8 sm:gap-12 sm:py-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14 lg:py-16">
+        <div className="min-w-0 space-y-8 sm:space-y-14">
           <section aria-labelledby="overview">
             <h2 id="overview" className="h2">Overview</h2>
-            <div className="mt-4 max-w-prose space-y-4">{s.overview.map((p, i) => <p key={i}>{p}</p>)}</div>
+            <div className="mt-3 max-w-prose space-y-3 text-[0.95rem] leading-relaxed sm:mt-4 sm:space-y-4 sm:text-base">{s.overview.map((p, i) => <p key={i}>{p}</p>)}</div>
           </section>
 
           <section aria-labelledby="reasons">
             <h2 id="reasons" className="h2">{s.reasonsTitle}</h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3">
               {s.reasons.map((r) => (
-                <Reveal as="li" key={r} className="card flex gap-3 p-4 text-base"><Check className="mt-1 h-5 w-5 shrink-0 text-teal-text" />{r}</Reveal>
+                <Reveal as="li" key={r} className="card flex min-w-0 gap-2 p-3 text-[0.8rem] leading-snug sm:gap-3 sm:p-4 sm:text-base"><Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-text sm:mt-1 sm:h-5 sm:w-5" />{r}</Reveal>
               ))}
             </ul>
           </section>
@@ -76,11 +80,11 @@ export default function ServiceDetail() {
           <section aria-labelledby="expect">
             <h2 id="expect" className="h2">{s.expectTitle}</h2>
             {s.expectIntro && <p className="mt-4 max-w-prose">{s.expectIntro}</p>}
-            <ol className="mt-5 space-y-3">
+            <ol className="mt-4 space-y-2 sm:mt-5 sm:space-y-3">
               {s.expect.map((e, i) => (
-                <Reveal as="li" key={i} className="card flex gap-4 p-4">
-                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-display font-semibold text-white">{i + 1}</span>
-                  <span className="pt-0.5 text-base">{e}</span>
+                <Reveal as="li" key={i} className="card flex gap-3 p-3 sm:gap-4 sm:p-4">
+                  <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-sm sm:h-9 sm:w-9 sm:text-base font-display font-semibold text-white">{i + 1}</span>
+                  <span className="pt-0.5 text-[0.9rem] leading-snug sm:text-base">{e}</span>
                 </Reveal>
               ))}
             </ol>
@@ -88,11 +92,11 @@ export default function ServiceDetail() {
 
           <section aria-labelledby="options">
             <h2 id="options" className="h2">{s.optionsTitle}</h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-4">
               {s.options.map((o) => (
-                <Reveal as="li" key={o.name} className="card border-t-4 !border-t-teal p-5">
-                  <h3 className="font-sans text-lg font-bold">{o.name}</h3>
-                  <p className="mt-1 text-base text-muted">{o.desc}</p>
+                <Reveal as="li" key={o.name} className="card min-w-0 border-t-4 !border-t-teal p-3 sm:p-5">
+                  <h3 className="font-sans text-[0.85rem] font-bold leading-tight sm:text-lg">{o.name}</h3>
+                  <p className="mt-1 text-[0.7rem] leading-snug text-muted sm:text-base">{o.desc}</p>
                 </Reveal>
               ))}
             </ul>
@@ -103,11 +107,11 @@ export default function ServiceDetail() {
 
           <section aria-labelledby="faq">
             <h2 id="faq" className="h2">Frequently asked questions</h2>
-            <div className="mt-5"><Faq items={s.faqs} /></div>
+            <div className="mt-4 sm:mt-5"><Faq items={s.faqs} /></div>
           </section>
 
           {s.living && (
-            <section aria-labelledby="living" className="rounded-[16px] bg-mist p-7">
+            <section aria-labelledby="living" className="rounded-[16px] bg-mist p-4 sm:p-7">
               <h2 id="living" className="text-2xl">Ongoing care</h2>
               <p className="mt-3 max-w-prose">{s.living}</p>
             </section>
@@ -115,7 +119,7 @@ export default function ServiceDetail() {
           <p className="text-sm text-muted">This page is for general information and is not medical advice. Please speak with your physician about your own care.</p>
         </div>
 
-        <aside aria-label="Related" className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        <aside aria-label="Related" className="space-y-4 sm:space-y-6 lg:sticky lg:top-24 lg:self-start">
           <div className="card p-6">
             <h2 className="text-xl">Talk with our team</h2>
             <p className="mt-2 text-base text-muted">Call us or request an appointment online.</p>

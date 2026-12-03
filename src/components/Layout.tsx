@@ -106,7 +106,7 @@ function Header() {
               <ServicesMenu />
               <NavLink to="/contact" className={navLink}>Contact</NavLink> */}
           <NavLink to="/about" className={navLink}>About Us</NavLink>
-          <span className={`${staticLink} gap-1.5`}>Services <ChevronDown open={false} /></span>
+          <ServicesMenu />
           <span className={staticLink}>Contact</span>
         </nav>
 
@@ -145,7 +145,18 @@ function Header() {
                 </li>
               ))}
               <li><NavLink to="/about" className={`${navLink} w-full !min-h-[48px]`}>About Us</NavLink></li>
-              <li><span className={`${staticLink} w-full !min-h-[48px]`}>Services</span></li>
+              <li>
+                <NavLink to="/services" end className={`${navLink} w-full !min-h-[48px]`}>Services</NavLink>
+                <ul className="ml-3 border-l-2 border-line pl-3">
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <NavLink to={`/${s.slug}`} className="flex min-h-[44px] items-center rounded-lg px-3 text-base text-navy hover:bg-mist aria-[current=page]:bg-mist aria-[current=page]:font-bold">
+                        {s.title}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </li>
               <li><span className={`${staticLink} w-full !min-h-[48px]`}>Contact</span></li>
               {/* Originals (clickable) below:
               <li>
@@ -183,13 +194,13 @@ function MobileBar() {
 function Footer() {
   return (
     <footer className="border-t border-line bg-mist">
-      <div className="wrap grid gap-10 py-12 md:grid-cols-[1.2fr_1fr_1.2fr] lg:py-14">
+      <div className="wrap grid gap-6 py-8 sm:gap-10 sm:py-12 md:grid-cols-[1.2fr_1fr_1.2fr] lg:py-14">
         <div>
           <Logo className="h-12" />
-          <p className="mt-4 max-w-xs text-base text-muted">
+          <p className="mt-2 max-w-xs sm:mt-4 text-base text-muted">
             Specialist cardiac electrophysiology care in Greenville, North Carolina.
           </p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 text-base">
+          <ul className="mt-2 flex sm:mt-4 flex-wrap gap-x-5 text-base">
             <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/">Home</Link></li>
             <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/about">About Us</Link></li>
             {/* <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/contact">Contact</Link></li> */}
