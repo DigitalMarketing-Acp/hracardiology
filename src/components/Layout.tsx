@@ -209,12 +209,12 @@ function Footer() {
 
         <nav aria-label="Services">
           <h2 className="font-sans text-base font-bold uppercase tracking-wider text-navy">Services</h2>
-          <ul className="mt-2">
+          <ul className="mt-2 grid grid-cols-2 gap-x-3 sm:block">
             {services.map((s) => (
               <li key={s.slug}>
                 {/* Shown as plain text (not clickable) for now. To re-enable, use:
                     <Link to={`/${s.slug}`} className="... hover:underline">{s.title}</Link> */}
-                <span className="inline-flex min-h-[40px] items-center text-base text-ink">
+                <span className="inline-flex min-h-[32px] items-center text-sm text-ink sm:min-h-[40px] sm:text-base">
                   {s.title}
                 </span>
               </li>

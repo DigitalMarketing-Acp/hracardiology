@@ -70,9 +70,9 @@ export default function ServiceDetail() {
 
           <section aria-labelledby="reasons">
             <h2 id="reasons" className="h2">{s.reasonsTitle}</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3">
+            <ul className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-3">
               {s.reasons.map((r) => (
-                <Reveal as="li" key={r} className="card flex min-w-0 gap-2 p-3 text-[0.8rem] leading-snug sm:gap-3 sm:p-4 sm:text-base"><Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-text sm:mt-1 sm:h-5 sm:w-5" />{r}</Reveal>
+                <Reveal as="li" key={r} className="card flex max-w-full items-center gap-1 !rounded-2xl px-2 py-1 text-[0.7rem] leading-snug sm:items-start sm:gap-3 sm:!rounded-[16px] sm:p-4 sm:text-base"><Check className="mt-0.5 hidden h-4 w-4 shrink-0 sm:block text-teal-text sm:mt-1 sm:h-5 sm:w-5" /><span className="sm:hidden">{r.split(/\.\s/)[0].replace(/\.$/, "")}</span><span className="hidden sm:inline">{r}</span></Reveal>
               ))}
             </ul>
           </section>
@@ -80,11 +80,11 @@ export default function ServiceDetail() {
           <section aria-labelledby="expect">
             <h2 id="expect" className="h2">{s.expectTitle}</h2>
             {s.expectIntro && <p className="mt-4 max-w-prose">{s.expectIntro}</p>}
-            <ol className="mt-4 space-y-2 sm:mt-5 sm:space-y-3">
+            <ol className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:block sm:space-y-3">
               {s.expect.map((e, i) => (
-                <Reveal as="li" key={i} className="card flex gap-3 p-3 sm:gap-4 sm:p-4">
+                <Reveal as="li" key={i} className="card flex min-w-0 flex-col gap-2 p-3 sm:flex-row sm:gap-4 sm:p-4">
                   <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-sm sm:h-9 sm:w-9 sm:text-base font-display font-semibold text-white">{i + 1}</span>
-                  <span className="pt-0.5 text-[0.9rem] leading-snug sm:text-base">{e}</span>
+                  <span className="pt-0.5 text-[0.75rem] leading-snug sm:text-base">{e}</span>
                 </Reveal>
               ))}
             </ol>
