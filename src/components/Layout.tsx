@@ -14,8 +14,6 @@ function Logo({ className = "h-12" }: { className?: string }) {
 const navLink =
   "inline-flex min-h-[44px] items-center rounded-lg px-3 text-[1.05rem] font-bold text-navy hover:bg-mist aria-[current=page]:bg-mist aria-[current=page]:text-navy-900";
 
-const staticLink = "inline-flex min-h-[44px] cursor-default items-center rounded-lg px-3 text-[1.05rem] font-bold text-navy";
-
 function ChevronDown({ open }: { open: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -101,13 +99,9 @@ function Header() {
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           <NavLink to="/" end className={navLink}>Home</NavLink>
-          {/* Visible but not clickable for now. To re-enable, use the commented originals:
-              <NavLink to="/about" className={navLink}>About Us</NavLink>
-              <ServicesMenu />
-              <NavLink to="/contact" className={navLink}>Contact</NavLink> */}
           <NavLink to="/about" className={navLink}>About Us</NavLink>
           <ServicesMenu />
-          <span className={staticLink}>Contact</span>
+          <NavLink to="/contact" className={navLink}>Contact</NavLink>
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -157,21 +151,7 @@ function Header() {
                   ))}
                 </ul>
               </li>
-              <li><span className={`${staticLink} w-full !min-h-[48px]`}>Contact</span></li>
-              {/* Originals (clickable) below:
-              <li>
-                <NavLink to="/services" end className={`${navLink} w-full !min-h-[48px]`}>Services</NavLink>
-                <ul className="ml-3 border-l-2 border-line pl-3">
-                  {services.map((s) => (
-                    <li key={s.slug}>
-                      <NavLink to={`/${s.slug}`} className="flex min-h-[44px] items-center rounded-lg px-3 text-base text-navy hover:bg-mist aria-[current=page]:bg-mist aria-[current=page]:font-bold">
-                        {s.title}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-              <li><NavLink to="/contact" className={`${navLink} w-full !min-h-[48px]`}>Contact</NavLink></li> */}
+              <li><NavLink to="/contact" className={`${navLink} w-full !min-h-[48px]`}>Contact</NavLink></li>
             </ul>
           </div>
         </nav>
@@ -203,7 +183,7 @@ function Footer() {
           <ul className="mt-2 flex sm:mt-4 flex-wrap gap-x-5 text-base">
             <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/">Home</Link></li>
             <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/about">About Us</Link></li>
-            {/* <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/contact">Contact</Link></li> */}
+<li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/contact">Contact</Link></li>
           </ul>
         </div>
 
@@ -212,11 +192,9 @@ function Footer() {
           <ul className="mt-2 grid grid-cols-2 gap-x-3 sm:block">
             {services.map((s) => (
               <li key={s.slug}>
-                {/* Shown as plain text (not clickable) for now. To re-enable, use:
-                    <Link to={`/${s.slug}`} className="... hover:underline">{s.title}</Link> */}
-                <span className="inline-flex min-h-[32px] items-center text-sm text-ink sm:min-h-[40px] sm:text-base">
+                <Link to={`/${s.slug}`} className="inline-flex min-h-[32px] items-center text-sm text-ink hover:underline sm:min-h-[40px] sm:text-base">
                   {s.title}
-                </span>
+                </Link>
               </li>
             ))}
           </ul>

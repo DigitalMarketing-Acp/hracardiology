@@ -4,13 +4,13 @@ import { site } from "@/lib/site";
 /**
  * INTEGRATION NEEDED: no approved form backend exists yet.
  * Set VITE_APPOINTMENT_ENDPOINT to an approved, HIPAA-appropriate endpoint that accepts JSON
- * ({firstName,lastName,email,phone,contactMethod,message}) and returns 2xx on success.
+ * ({firstName,lastName,email,phone,message}) and returns 2xx on success.
  * Until then the form validates but never claims the request was sent.
  */
 const ENDPOINT = import.meta.env.VITE_APPOINTMENT_ENDPOINT as string | undefined;
 
-type Fields = { firstName: string; lastName: string; email: string; phone: string; contactMethod: string; message: string };
-const empty: Fields = { firstName: "", lastName: "", email: "", phone: "", contactMethod: "", message: "" };
+type Fields = { firstName: string; lastName: string; email: string; phone: string; message: string };
+const empty: Fields = { firstName: "", lastName: "", email: "", phone: "", message: "" };
 type Errors = Partial<Record<keyof Fields, string>>;
 
 function validate(v: Fields): Errors {
@@ -19,7 +19,6 @@ function validate(v: Fields): Errors {
   if (!v.lastName.trim()) e.lastName = "Please enter your last name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "Please enter a valid email address, such as name@example.com.";
   if (v.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a 10-digit phone number.";
-  if (!v.contactMethod) e.contactMethod = "Please choose how you would like us to contact you.";
   if (v.message.length > 500) e.message = "Please keep your message under 500 characters.";
   return e;
 }
@@ -49,7 +48,7 @@ export default function AppointmentForm() {
     }
     setStatus("sending");
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "HRA website: new appointment request", ...v }) });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       setV(empty);
@@ -72,7 +71,7 @@ export default function AppointmentForm() {
     return (
       <div role="status" className="rounded-2xl border-2 border-teal bg-white p-6">
         <h3 className="text-2xl">Request received</h3>
-        <p className="mt-2">Our team will follow up using the contact method you chose. This does not confirm an appointment.</p>
+        <p className="mt-2">Our team will contact you. This does not confirm an appointment.</p>
       </div>
     );
   }
@@ -102,18 +101,6 @@ export default function AppointmentForm() {
         </div>
       </div>
 
-      <fieldset className="mt-5" aria-describedby={errors.contactMethod ? "e-contactMethod" : undefined}>
-        <legend className="font-bold text-navy">Preferred contact method <span className="text-[#a8201a]" aria-hidden="true">*</span></legend>
-        <div className="mt-2 flex flex-wrap gap-3">
-          {[["phone", "Phone call"], ["email", "Email"]].map(([val, label]) => (
-            <label key={val} className="flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border-2 border-[#7a93a5] bg-white px-4 has-[:checked]:border-navy has-[:checked]:bg-mist has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal">
-              <input type="radio" name="contactMethod" value={val} checked={v.contactMethod === val} onChange={set("contactMethod")} className="h-5 w-5 accent-[#103b5c]" />
-              <span className="text-[1.05rem]">{label}</span>
-            </label>
-          ))}
-        </div>
-        {err("contactMethod")}
-      </fieldset>
 
       <div className="mt-5">
         <label htmlFor="f-message" className="font-bold text-navy">Message <span className="font-normal text-muted">(optional)</span></label>
@@ -142,7 +129,7 @@ export default function AppointmentForm() {
       )}
 
       <button type="submit" disabled={status === "sending"} className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-navy px-6 text-[1.1rem] font-bold text-white hover:bg-navy-900 disabled:opacity-60 sm:w-auto">
-        {status === "sending" ? "Sending…" : "Request an Appointment"}
+        {status === "sending" ? "Sending…" : "Submit"}
       </button>
     </form>
   );

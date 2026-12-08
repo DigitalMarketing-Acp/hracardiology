@@ -21,6 +21,6 @@ const prefixImages = {
 export default defineConfig({
   base,
   plugins: [prefixImages, react(), tailwindcss()],
-  resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   server: { port: 5173, open: true },
 });
