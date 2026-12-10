@@ -41,8 +41,8 @@ export default function About() {
             <div className="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-white/25 to-transparent blur-sm" aria-hidden="true" />
             <img
               src="/images/about.webp"
-              width={2120}
-              height={1414}
+              width={1200}
+              height={800}
               alt="A physician and a patient reviewing information together on a tablet in an exam room"
               className="relative mx-auto aspect-[16/9] sm:aspect-[4/3] w-full rounded-[28px] border border-white/30 object-cover shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
               fetchPriority="high"
