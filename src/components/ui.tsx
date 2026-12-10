@@ -135,7 +135,7 @@ export function Heading({
 export function EmergencyNote({ className = "" }: { className?: string }) {
   return (
     <p role="note" className={`rounded-xl border border-line bg-white px-4 py-3 text-base text-muted ${className}`}>
-      <strong className="text-navy">In an emergency, call 911.</strong> If you have chest pain, fainting, or severe shortness of breath, do not wait for an appointment.
+      <strong className="text-navy">In an emergency, call 911.</strong> If you have chest pain, fainting or severe shortness of breath, do not wait for an appointment.
     </p>
   );
 }

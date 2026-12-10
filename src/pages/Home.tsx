@@ -19,8 +19,8 @@ const trust = ["Board-certified specialists", "Plain-language explanations", "Pe
 
 export default function Home() {
   usePageMeta(
-    "Heart Rhythm Associates | Cardiac Electrophysiology in Greenville, NC",
-    "Specialist heart rhythm care in Greenville, North Carolina. Learn about our electrophysiologists and services, and request an appointment with Heart Rhythm Associates.",
+    "Heart Rhythm Specialist in Greenville, NC | HRA",
+    "Looking for a cardiologist in Greenville, NC? Heart Rhythm Associates provides specialized heart rhythm evaluation and treatment from experienced electrophysiologists.",
     "/",
     jsonLd,
   );
@@ -37,12 +37,15 @@ export default function Home() {
               Cardiac electrophysiology · Greenville, NC
             </p>
             <h1 id="hero-title" className="mt-4 text-[clamp(1.9rem,5.4vw,4rem)] leading-tight sm:mt-6 !text-white">
-              Expert heart rhythm care.{" "}
-              <span className="bg-gradient-to-r from-[#8fe3ee] to-white bg-clip-text text-transparent">A more confident tomorrow.</span>
+              Expert Heart Rhythm Care in Greenville, NC
             </h1>
+            <p className="mt-2 text-[clamp(1.9rem,5.4vw,4rem)] font-display font-semibold leading-tight sm:mt-3">
+              <span className="bg-gradient-to-r from-[#8fe3ee] to-white bg-clip-text text-transparent">A More Confident Tomorrow.</span>
+            </p>
             <p className="mt-3 max-w-xl text-base sm:mt-6 sm:text-[1.2rem] text-white/85">
-              Our electrophysiologists focus on the heart's electrical system. We take time to listen, explain your
-              options in plain language, and build a care plan around you.
+              Looking for a heart rhythm specialist or cardiologist in Greenville, NC? Heart Rhythm Associates focuses
+              on diagnosing and treating conditions affecting the heart's electrical system. We take time to listen,
+              explain your options in plain language and build a care plan around your needs.
             </p>
             <div className="mt-6 sm:mt-9 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
               <Btn href={site.phoneHref} variant="light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]"><Phone /> Call {site.phone}</Btn>
@@ -61,7 +64,7 @@ export default function Home() {
               src="/images/team.webp"
               width={670}
               height={377}
-              alt="A smiling physician shaking hands with a patient while care team members look on"
+              alt="Smiling physician in a white coat and stethoscope shaking hands with a patient, with two care team members in scrubs standing behind them"
               className="relative mx-auto aspect-[16/9] sm:aspect-[4/3] w-full rounded-[28px] border border-white/30 object-cover shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
               fetchPriority="high"
             />
@@ -92,10 +95,16 @@ export default function Home() {
         <div className="wrap grid items-center gap-6 sm:gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <p className="eyebrow mb-3">About the practice</p>
-            <h2 id="intro-title" className="h2 !text-[1.5rem] sm:!text-[length:clamp(1.75rem,3.2vw,2.5rem)]">A practice focused on one thing: your heart's rhythm</h2>
+            <h2 id="intro-title" className="h2 !text-[1.5rem] sm:!text-[length:clamp(1.75rem,3.2vw,2.5rem)]">A Practice Focused on One Thing: Your Heart's Rhythm</h2>
             <p className="lead mt-3 text-base sm:mt-5 sm:text-[1.2rem]">
-              Heart Rhythm Associates is a specialized practice focused on cardiology and clinical cardiac
-              electrophysiology, caring for patients with heart rhythm disorders across eastern North Carolina.
+              Heart Rhythm Associates is a specialized cardiology practice in Greenville, NC, focused on cardiac
+              electrophysiology and the diagnosis and treatment of heart rhythm disorders. We care for patients across Eastern North
+              Carolina, with a focus on understanding each patient's symptoms and individual needs.
+            </p>
+            <p className="lead mt-3 text-base sm:mt-4 sm:text-[1.2rem]">
+              If you are searching for a cardiologist in Greenville, NC, or a heart doctor near you for concerns
+              involving an irregular heartbeat, palpitations or other rhythm problems, our electrophysiology team
+              provides focused evaluation and treatment options.
             </p>
             <Link to="/about" className="mt-4 inline-flex min-h-[44px] sm:mt-7 sm:min-h-[48px] items-center gap-2 rounded-xl border-2 border-navy px-5 font-bold text-navy transition hover:bg-navy hover:text-white">
               Learn about our practice <Arrow />
@@ -103,9 +112,9 @@ export default function Home() {
           </div>
           <ul className="grid grid-cols-3 gap-2 sm:block sm:space-y-4">
             {[
-              ["Individualized care plans", "We work with you to develop a plan that fits your health and your goals."],
-              ["Specialized testing", "Diagnostic tests such as electrophysiology studies and rhythm monitoring help identify heart rhythm disorders and guide treatment."],
-              ["Care from start to ongoing support", "From initial diagnosis through treatments such as ablation or device implantation, to ongoing management."],
+              ["Individualized Care Plans", "We work with you to develop a care plan that considers your heart rhythm condition, health history and personal goals."],
+              ["Specialized Testing", "Diagnostic tests, including electrocardiograms and rhythm monitoring, help identify heart rhythm disorders and guide treatment decisions."],
+              ["Care From Start to Ongoing Support", "From initial diagnosis through treatment options such as ablation or device implantation, we support you throughout your heart rhythm care."],
             ].map(([t, d], i) => (
               <Reveal as="li" key={t} delay={i * 100} className="card flex min-w-0 flex-col items-center gap-2 p-2 text-center sm:flex-row sm:items-start sm:gap-4 sm:border-l-4 sm:!border-l-teal sm:p-5 sm:text-left">
                 <span className="sm:mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-navy to-teal text-white"><Check className="h-4 w-4" /></span>
@@ -119,13 +128,16 @@ export default function Home() {
       {/* Services (display only for now: cards are not links) */}
       <section id="services" aria-labelledby="services-title" className="section bg-mist">
         <div className="wrap">
-          <Heading id="services-title" center eyebrow="Our services" title="Care for the full range of heart rhythm conditions" intro="From first diagnosis to advanced procedures and long-term follow-up, all under one specialized practice." />
+          <Heading id="services-title" center eyebrow="Our services" title="Care for the Full Range of Heart Rhythm Conditions" intro="From first diagnosis to advanced procedures and long-term follow-up, our team provides specialized care for a range of heart rhythm conditions." />
           <ul className="mt-6 grid sm:mt-12 grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {services.map((s, i) => (
-              <Reveal as="li" key={s.slug} delay={i * 70} className="card flex min-w-0 flex-col items-center p-2 text-center sm:items-stretch sm:p-6 sm:text-left">
+              <Reveal as="li" key={s.slug} delay={i * 70} className="card relative flex min-w-0 flex-col items-center p-2 text-center has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-teal sm:items-stretch sm:p-6 sm:text-left">
                 <IconTile name={s.icon} />
                 <h3 className="mt-2 break-words text-[0.7rem] leading-tight hyphens-auto sm:mt-5 sm:text-[1.3rem] sm:leading-snug">{s.title}</h3>
-                <p className="mt-1 text-[0.6rem] leading-snug text-muted sm:mt-2 sm:text-base">{s.short}</p>
+                <p className="mt-1 flex-1 text-[0.6rem] leading-snug text-muted sm:mt-2 sm:text-base">{s.short}</p>
+                <Link to={`/${s.slug}`} className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[0.65rem] font-bold text-navy underline-offset-4 hover:underline after:absolute after:inset-0 sm:mt-4 sm:gap-2 sm:text-base">
+                  Learn More <span className="sr-only">about {s.title}</span> <Arrow />
+                </Link>
               </Reveal>
             ))}
           </ul>
@@ -135,7 +147,7 @@ export default function Home() {
       {/* Specialists */}
       <section aria-labelledby="doctors-title" className="section">
         <div className="wrap">
-          <Heading id="doctors-title" eyebrow="Meet our specialists" title="Board-certified electrophysiologists" intro="Two physicians who are dedicated to arrhythmia care, device therapy and research." />
+          <Heading id="doctors-title" eyebrow="Meet our specialists" title="Board-Certified Electrophysiologists" intro="Looking for a heart doctor or heart specialist in Greenville, NC? Our two physicians are dedicated to arrhythmia care, device therapy and research." />
           <div className="mt-6 grid sm:mt-12 grid-cols-2 gap-2 sm:grid-cols-1 sm:gap-6 md:grid-cols-2">
             {physicians.map((p) => (
               <Reveal key={p.id} className="card flex min-w-0 flex-col gap-2 p-2 sm:flex-row sm:gap-5 sm:p-6">
@@ -157,13 +169,13 @@ export default function Home() {
       {/* Patient journey */}
       <section aria-labelledby="journey-title" className="section border-t border-line bg-white">
         <div className="wrap">
-          <Heading id="journey-title" center eyebrow="Your first steps" title="What getting started looks like" />
+          <Heading id="journey-title" center eyebrow="Your first steps" title="What Getting Started Looks Like" />
           <ol className="relative mt-6 grid sm:mt-10 grid-cols-3 gap-2 md:mt-14 md:gap-6">
             <div aria-hidden="true" className="absolute left-[16%] right-[16%] top-[1.125rem] border-t-2 border-dashed border-teal/40 md:top-6" />
             {[
-              ["Request a visit", "Send a short request online or call our office. We will follow up to arrange next steps."],
-              ["Meet your specialist", "Talk through your symptoms and history. Your specialist may recommend tests to learn more."],
-              ["Receive a personalized care plan", "Your specialist explains your options in plain language, so you can decide together."],
+              ["Request a Visit", "Send a short appointment request online or call our office. We will follow up to arrange your next steps."],
+              ["Meet Your Specialist", "Talk through your symptoms, medical history and concerns. Your specialist may recommend tests to learn more."],
+              ["Receive a Personalized Care Plan", "Your specialist explains your options in plain language, so you can decide together on the next steps."],
             ].map(([t, d], i) => (
               <Reveal as="li" key={t} delay={i * 120} className="relative min-w-0 text-center">
                 <span className="relative mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-navy to-teal font-display text-base md:h-12 md:w-12 md:text-xl font-semibold text-white ring-4 md:ring-8 ring-white" aria-hidden="true">{i + 1}</span>

@@ -18,7 +18,7 @@ export const physicians: Physician[] = [
     short: "Dr. Frazier",
     role: "Clinical Cardiac Electrophysiologist",
     photo: "/images/frazier.webp",
-    photoAlt: "Portrait of David Frazier, M.D.",
+    photoAlt: "Portrait of David Frazier, M.D., a smiling clinical cardiac electrophysiologist with glasses, wearing a white coat and blue tie",
     summary:
       "Founder of Heart Rhythm Associates, with expertise in arrhythmia management, device implantation and complex ablation procedures.",
     bio: [
@@ -38,7 +38,7 @@ export const physicians: Physician[] = [
     short: "Dr. Harris",
     role: "Clinical Cardiac Electrophysiologist & Director of Research",
     photo: "/images/harris.webp",
-    photoAlt: "Portrait of Gregory S. Harris, M.D., Ph.D.",
+    photoAlt: "Portrait of Gregory S. Harris, M.D., Ph.D., a smiling clinical cardiac electrophysiologist with glasses and a beard, wearing a white coat",
     summary:
       "Joined the practice in July 2019, with expertise in arrhythmia management, device implantation and cardiovascular research.",
     bio: [

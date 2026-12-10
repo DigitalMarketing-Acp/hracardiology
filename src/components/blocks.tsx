@@ -39,8 +39,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 
 /** Closing call to action with compact location. */
 export function CtaBand({
-  title = "Ready to talk with a heart rhythm specialist?",
-  text = "Send us a request and our team will follow up with you. Submitting a request does not confirm an appointment.",
+  title = "Ready to Talk With a Heart Rhythm Specialist?",
+  text = "If you are experiencing palpitations, an irregular heartbeat or other heart rhythm concerns, our team is here to help you understand your options. Send us an appointment request and our team will follow up with you. Submitting a request does not confirm an appointment.",
   showLocation = true,
 }: { title?: string; text?: string; showLocation?: boolean }) {
   return (
@@ -63,7 +63,7 @@ export function CtaBand({
               <span>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</span>
             </p>
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-bold underline underline-offset-4">
-              Get directions <Arrow /><span className="sr-only">(opens in a new tab)</span>
+              Get Directions <Arrow /><span className="sr-only">(opens in a new tab)</span>
             </a>
             <span className="sr-only">{addressLine}</span>
           </div>
