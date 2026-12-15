@@ -61,9 +61,6 @@ export default function About() {
               cardiac electrophysiology. We provide comprehensive, personalized care for patients with heart rhythm
               disorders across eastern North Carolina.
             </p>
-            <p className="mt-2 text-[0.95rem] leading-relaxed sm:mt-4 sm:text-base">
-              The practice has been built on a commitment to advanced treatments and patient-centered care.
-            </p>
           </div>
           <ol className="relative grid grid-cols-2 gap-3 sm:block sm:space-y-8 sm:border-l-2 sm:border-line sm:pl-8">
             <li className="relative rounded-xl border border-line bg-white p-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">

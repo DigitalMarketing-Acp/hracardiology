@@ -49,7 +49,7 @@ export default function Home() {
             </p>
             <div className="mt-6 sm:mt-9 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
               <Btn href={site.phoneHref} variant="light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]"><Phone /> Call {site.phone}</Btn>
-              <Btn href="#services" variant="outline-light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]">Explore Our Services</Btn>
+              <Btn to="/contact#appointment" variant="outline-light" className="!px-2 !text-sm sm:!px-5 sm:!text-[1.05rem]">Request an Appointment</Btn>
             </div>
             <ul className="mt-6 sm:mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85 sm:text-base">
               {trust.map((t) => (
@@ -62,9 +62,9 @@ export default function Home() {
             <div className="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-white/25 to-transparent blur-sm" aria-hidden="true" />
             <img
               src="/images/team.webp"
-              width={670}
-              height={377}
-              alt="Smiling physician in a white coat and stethoscope shaking hands with a patient, with two care team members in scrubs standing behind them"
+              width={612}
+              height={408}
+              alt="Smiling heart rhythm specialist in a white coat shaking hands with a patient at a Greenville, NC cardiology office"
               className="relative mx-auto aspect-[16/9] sm:aspect-[4/3] w-full rounded-[28px] border border-white/30 object-cover shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
               fetchPriority="high"
             />

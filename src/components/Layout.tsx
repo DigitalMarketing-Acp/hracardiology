@@ -171,52 +171,79 @@ function MobileBar() {
   );
 }
 
-function Footer() {
+function FooterSection({ title, children, hideTitleOnDesktop = false }: { title: string; children: React.ReactNode; hideTitleOnDesktop?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const id = `footer-${title.toLowerCase().replace(/\s+/g, "-")}`;
   return (
-    <footer className="border-t border-line bg-mist">
-      <div className="wrap grid gap-6 py-8 sm:gap-10 sm:py-12 md:grid-cols-[1.2fr_1fr_1.2fr] lg:py-14">
+    <div className="border-b border-line md:border-0">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex min-h-[44px] w-full items-center justify-between text-left font-sans text-base font-bold uppercase tracking-wider text-navy md:pointer-events-none md:min-h-0 md:cursor-default ${hideTitleOnDesktop ? "md:hidden" : ""}`}
+      >
+        {title}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-5 w-5 transition-transform md:hidden ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div id={id} className={`${open ? "block" : "hidden"} pb-3 md:block md:pb-0`}>{children}</div>
+    </div>
+  );
+}
+
+function Footer() {
+  const link = "inline-flex min-h-[40px] items-center font-bold text-navy underline-offset-4 hover:underline md:min-h-[44px]";
+  return (
+    <footer className="border-t border-line bg-mist pb-[68px] md:pb-0">
+      <div className="wrap grid gap-2 pb-0 pt-5 sm:py-12 md:grid-cols-[1.2fr_1fr_1.2fr] md:gap-10 lg:py-14">
         <div>
-          <Logo className="h-12" />
-          <p className="mt-2 max-w-xs sm:mt-4 text-base text-muted">
+          <Logo className="h-10 sm:h-12" />
+          <p className="mt-2 max-w-xs text-sm text-muted sm:mt-4 sm:text-base">
             Specialist cardiac electrophysiology care in Greenville, North Carolina.
           </p>
-          <ul className="mt-2 flex sm:mt-4 flex-wrap gap-x-5 text-base">
-            <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/">Home</Link></li>
-            <li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/about">About Us</Link></li>
-<li><Link className="inline-flex min-h-[44px] items-center font-bold text-navy underline-offset-4 hover:underline" to="/contact">Contact</Link></li>
-          </ul>
+          <FooterSection title="Quick Links" hideTitleOnDesktop>
+            <ul className="flex flex-wrap gap-x-5 text-base md:mt-4">
+              <li><Link className={link} to="/">Home</Link></li>
+              <li><Link className={link} to="/about">About Us</Link></li>
+              <li><Link className={link} to="/contact">Contact</Link></li>
+            </ul>
+          </FooterSection>
         </div>
 
         <nav aria-label="Services">
-          <h2 className="font-sans text-base font-bold uppercase tracking-wider text-navy">Services</h2>
-          <ul className="mt-2 grid grid-cols-2 gap-x-3 sm:block">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link to={`/${s.slug}`} className="inline-flex min-h-[32px] items-center text-sm text-ink hover:underline sm:min-h-[40px] sm:text-base">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <FooterSection title="Services">
+            <ul className="md:mt-2">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/${s.slug}`} className="inline-flex min-h-[40px] items-center text-base text-ink hover:underline">
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FooterSection>
         </nav>
 
         <address className="not-italic">
-          <h2 className="font-sans text-base font-bold uppercase tracking-wider text-navy">Contact</h2>
-          <ul className="mt-2 space-y-1 text-base">
-            <li className="flex gap-3 py-1.5"><Pin className="mt-1 h-5 w-5 shrink-0 text-teal-text" />
-              <span>Heart Rhythm Associates<br />{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}<br />
-                <a className="font-bold text-navy underline underline-offset-4" href={directionsUrl} target="_blank" rel="noopener noreferrer">Get directions<span className="sr-only"> (opens in a new tab)</span></a>
-              </span></li>
-            <li><a className="flex min-h-[44px] items-center gap-3 font-bold text-navy hover:underline" href={site.phoneHref}><Phone className="h-5 w-5 shrink-0 text-teal-text" />{site.phone}</a></li>
-            <li><a className="flex min-h-[44px] items-center gap-3 break-all text-navy hover:underline" href={`mailto:${site.email}`}><Mail className="h-5 w-5 shrink-0 text-teal-text" />{site.email}</a></li>
-          </ul>
+          <FooterSection title="Contact">
+            <ul className="space-y-1 text-base md:mt-2">
+              <li className="flex gap-3 py-1.5"><Pin className="mt-1 h-5 w-5 shrink-0 text-teal-text" />
+                <span>Heart Rhythm Associates<br />{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}<br />
+                  <a className="font-bold text-navy underline underline-offset-4" href={directionsUrl} target="_blank" rel="noopener noreferrer">Get directions<span className="sr-only"> (opens in a new tab)</span></a>
+                </span></li>
+              <li><a className="flex min-h-[44px] items-center gap-3 font-bold text-navy hover:underline" href={site.phoneHref}><Phone className="h-5 w-5 shrink-0 text-teal-text" />{site.phone}</a></li>
+              <li><a className="flex min-h-[44px] items-center gap-3 break-all text-navy hover:underline" href={`mailto:${site.email}`}><Mail className="h-5 w-5 shrink-0 text-teal-text" />{site.email}</a></li>
+            </ul>
+          </FooterSection>
         </address>
       </div>
       <div className="border-t border-line">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 text-sm text-muted">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-0 py-1 text-xs text-muted sm:py-4 sm:text-sm">
           <p>© {new Date().getFullYear()} Heart Rhythm Associates. All rights Sylesh Gunasekaran</p>
           {/* TODO(review): add Privacy Policy / Notice of Privacy Practices links once the practice supplies the approved documents. */}
-          <a className="inline-flex min-h-[44px] items-center font-bold text-navy hover:underline" href={site.facebook} target="_blank" rel="noopener noreferrer">
+          <a className="inline-flex min-h-[36px] items-center font-bold text-navy hover:underline sm:min-h-[44px]" href={site.facebook} target="_blank" rel="noopener noreferrer">
             Facebook<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
@@ -224,7 +251,6 @@ function Footer() {
     </footer>
   );
 }
-
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -248,7 +274,6 @@ export default function Layout() {
       </main>
       <Footer />
       <MobileBar />
-      <div className="h-[76px] md:hidden" aria-hidden="true" />
     </>
   );
 }

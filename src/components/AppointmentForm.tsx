@@ -24,7 +24,7 @@ function validate(v: Fields): Errors {
 }
 
 const input =
-  "mt-1.5 block min-h-[52px] w-full rounded-xl border-2 border-[#7a93a5] bg-white px-4 py-2.5 text-[1.05rem] text-ink placeholder:text-[#5f7585] aria-[invalid=true]:border-[#b3261e]";
+  "mt-1.5 block min-h-[52px] w-full min-w-0 rounded-xl border-2 border-[#7a93a5] bg-white px-3 py-2.5 sm:px-4 text-[1.05rem] text-ink placeholder:text-[#5f7585] aria-[invalid=true]:border-[#b3261e]";
 
 export default function AppointmentForm() {
   const [v, setV] = useState<Fields>(empty);
@@ -78,7 +78,7 @@ export default function AppointmentForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-describedby="form-notes">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 sm:gap-5">
         <div>
           <label htmlFor="f-firstName" className="font-bold text-navy">First name <span className="text-[#a8201a]" aria-hidden="true">*</span></label>
           <input type="text" autoComplete="given-name" required {...common("firstName")} className={input} />
@@ -102,14 +102,14 @@ export default function AppointmentForm() {
       </div>
 
 
-      <div className="mt-5">
+      <div className="mt-3.5 sm:mt-5">
         <label htmlFor="f-message" className="font-bold text-navy">Message <span className="font-normal text-muted">(optional)</span></label>
-        <textarea rows={4} maxLength={600} {...common("message")} className={`${input} min-h-[120px]`} aria-describedby={`${errors.message ? "e-message " : ""}msg-hint`} />
+        <textarea rows={3} maxLength={600} {...common("message")} className={`${input} min-h-[96px]`} aria-describedby={`${errors.message ? "e-message " : ""}msg-hint`} />
         <p id="msg-hint" className="mt-1 text-sm text-muted">A short note is fine, for example the best time to reach you.</p>
         {err("message")}
       </div>
 
-      <div id="form-notes" className="mt-6 space-y-2 rounded-xl bg-mist p-4 text-base">
+      <div id="form-notes" className="mt-4 space-y-1.5 rounded-xl bg-mist p-3 text-sm sm:mt-6 sm:space-y-2 sm:p-4 sm:text-base">
         <p><strong className="text-navy">Please do not include sensitive medical details</strong> such as diagnoses, test results or insurance or Social Security numbers.</p>
         <p>Submitting a request does <strong>not</strong> confirm an appointment. Our team will contact you.</p>
         <p><strong className="text-navy">This form is not for emergencies.</strong> If you think you are having a medical emergency, call 911.</p>
@@ -128,7 +128,7 @@ export default function AppointmentForm() {
         </div>
       )}
 
-      <button type="submit" disabled={status === "sending"} className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-navy px-6 text-[1.1rem] font-bold text-white hover:bg-navy-900 disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={status === "sending"} className="mt-4 inline-flex min-h-[52px] sm:mt-6 w-full items-center justify-center rounded-xl bg-navy px-6 text-[1.1rem] font-bold text-white hover:bg-navy-900 disabled:opacity-60 sm:w-auto">
         {status === "sending" ? "Sending…" : "Submit"}
       </button>
     </form>
