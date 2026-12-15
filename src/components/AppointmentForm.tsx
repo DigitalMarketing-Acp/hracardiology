@@ -2,13 +2,12 @@ import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
 /**
- * Requests are emailed to the practice's marketing inbox through FormSubmit (https://formsubmit.co).
- * First submission: FormSubmit emails a one-time activation link to that inbox; click it once.
+ * Requests are emailed to the practice inbox by a Google Apps Script web app (see docs/appointment-form.gs).
  * Set VITE_APPOINTMENT_ENDPOINT to override with another endpoint that accepts JSON and returns 2xx.
  */
 const ENDPOINT =
   (import.meta.env.VITE_APPOINTMENT_ENDPOINT as string | undefined) ||
-  "https://formsubmit.co/ajax/alignedcardiomarketing@gmail.com";
+  "https://script.google.com/macros/s/AKfycbzIAJy0kBcNcq98sVEDDpqoNkei5cEKt3--g7hhIlCiPig63B_XT5Dx-bbXqoW8xWkn1Q/exec";
 
 type Fields = { firstName: string; lastName: string; email: string; phone: string; message: string };
 const empty: Fields = { firstName: "", lastName: "", email: "", phone: "", message: "" };
@@ -49,7 +48,7 @@ export default function AppointmentForm() {
     }
     setStatus("sending");
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "HRA website: new appointment request", _template: "table", _honey: "", ...v }) });
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": ENDPOINT.includes("script.google.com") ? "text/plain;charset=utf-8" : "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "HRA website: new appointment request", _template: "table", _honey: "", ...v }) });
       if (!res.ok) throw new Error(String(res.status));
       const out = await res.json().catch(() => ({}));
       if (out.success === false || out.success === "false") throw new Error("rejected");
