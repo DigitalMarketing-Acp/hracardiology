@@ -2,12 +2,13 @@ import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
 /**
- * INTEGRATION NEEDED: no approved form backend exists yet.
- * Set VITE_APPOINTMENT_ENDPOINT to an approved, HIPAA-appropriate endpoint that accepts JSON
- * ({firstName,lastName,email,phone,message}) and returns 2xx on success.
- * Until then the form validates but never claims the request was sent.
+ * Requests are emailed to the practice's marketing inbox through FormSubmit (https://formsubmit.co).
+ * First submission: FormSubmit emails a one-time activation link to that inbox; click it once.
+ * Set VITE_APPOINTMENT_ENDPOINT to override with another endpoint that accepts JSON and returns 2xx.
  */
-const ENDPOINT = import.meta.env.VITE_APPOINTMENT_ENDPOINT as string | undefined;
+const ENDPOINT =
+  (import.meta.env.VITE_APPOINTMENT_ENDPOINT as string | undefined) ||
+  "https://formsubmit.co/ajax/alignedcardiomarketing@gmail.com";
 
 type Fields = { firstName: string; lastName: string; email: string; phone: string; message: string };
 const empty: Fields = { firstName: "", lastName: "", email: "", phone: "", message: "" };
@@ -48,8 +49,10 @@ export default function AppointmentForm() {
     }
     setStatus("sending");
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "HRA website: new appointment request", ...v }) });
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "HRA website: new appointment request", _template: "table", _honey: "", ...v }) });
       if (!res.ok) throw new Error(String(res.status));
+      const out = await res.json().catch(() => ({}));
+      if (out.success === false || out.success === "false") throw new Error("rejected");
       setStatus("sent");
       setV(empty);
     } catch {
