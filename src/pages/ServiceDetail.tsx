@@ -16,7 +16,7 @@ function RichText({ text }: { text: string }) {
         i % 3 === 0 ? (
           part
         ) : i % 3 === 1 ? (
-          <Link key={i} to={parts[i + 1]} className="font-bold text-navy underline underline-offset-4 hover:no-underline">{part}</Link>
+          <Link key={i} to={parts[i + 1]} className="font-bold text-navy">{part}</Link>
         ) : null,
       )}
     </>
@@ -132,7 +132,7 @@ export default function ServiceDetail() {
                     <ul className="mt-2 space-y-0.5">
                       {o.links.map((l) => (
                         <li key={l.to}>
-                          <Link to={l.to} className="inline-flex min-h-[44px] items-center gap-1 text-[0.7rem] font-bold text-navy underline underline-offset-4 hover:no-underline sm:text-base">
+                          <Link to={l.to} className="inline-flex min-h-[44px] items-center gap-1 text-[0.7rem] font-bold text-navy sm:text-base">
                             Learn about {l.label} <Arrow />
                           </Link>
                         </li>
@@ -161,7 +161,7 @@ export default function ServiceDetail() {
               {s.related && (
                 <p className="mt-3 flex flex-wrap items-center gap-x-4">
                   {s.related.map((l) => (
-                    <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center gap-1 font-bold text-navy underline underline-offset-4 hover:no-underline">
+                    <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center gap-1 font-bold text-navy">
                       Learn about {l.label} <Arrow />
                     </Link>
                   ))}

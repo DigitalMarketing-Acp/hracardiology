@@ -194,7 +194,7 @@ function FooterSection({ title, children, hideTitleOnDesktop = false }: { title:
 }
 
 function Footer() {
-  const link = "inline-flex min-h-[40px] items-center font-bold text-navy underline-offset-4 hover:underline md:min-h-[44px]";
+  const link = "inline-flex min-h-[40px] items-center font-bold text-navy md:min-h-[44px]";
   return (
     <footer className="border-t border-line bg-mist pb-[68px] md:pb-0">
       <div className="wrap grid gap-2 pb-0 pt-5 sm:py-12 md:grid-cols-[1.2fr_1fr_1.2fr] md:gap-10 lg:py-14">
@@ -217,7 +217,7 @@ function Footer() {
             <ul className="md:mt-2">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/${s.slug}`} className="inline-flex min-h-[40px] items-center text-base text-ink hover:underline">
+                  <Link to={`/${s.slug}`} className="inline-flex min-h-[40px] items-center text-base text-ink">
                     {s.title}
                   </Link>
                 </li>
@@ -233,8 +233,8 @@ function Footer() {
                 <span>Heart Rhythm Associates<br />{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}<br />
                   <a className="font-bold text-navy underline underline-offset-4" href={directionsUrl} target="_blank" rel="noopener noreferrer">Get directions<span className="sr-only"> (opens in a new tab)</span></a>
                 </span></li>
-              <li><a className="flex min-h-[44px] items-center gap-3 font-bold text-navy hover:underline" href={site.phoneHref}><Phone className="h-5 w-5 shrink-0 text-teal-text" />{site.phone}</a></li>
-              <li><a className="flex min-h-[44px] items-center gap-3 break-all text-navy hover:underline" href={`mailto:${site.email}`}><Mail className="h-5 w-5 shrink-0 text-teal-text" />{site.email}</a></li>
+              <li><a className="flex min-h-[44px] items-center gap-3 font-bold text-navy" href={site.phoneHref}><Phone className="h-5 w-5 shrink-0 text-teal-text" />{site.phone}</a></li>
+              <li><a className="flex min-h-[44px] items-center gap-3 break-all text-navy" href={`mailto:${site.email}`}><Mail className="h-5 w-5 shrink-0 text-teal-text" />{site.email}</a></li>
             </ul>
           </FooterSection>
         </address>
@@ -243,7 +243,7 @@ function Footer() {
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-0 py-1 text-xs text-muted sm:py-4 sm:text-sm">
           <p>© {new Date().getFullYear()} Heart Rhythm Associates. All rights Sylesh Gunasekaran</p>
           {/* TODO(review): add Privacy Policy / Notice of Privacy Practices links once the practice supplies the approved documents. */}
-          <a className="inline-flex min-h-[36px] items-center font-bold text-navy hover:underline sm:min-h-[44px]" href={site.facebook} target="_blank" rel="noopener noreferrer">
+          <a className="inline-flex min-h-[36px] items-center font-bold text-navy sm:min-h-[44px]" href={site.facebook} target="_blank" rel="noopener noreferrer">
             Facebook<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

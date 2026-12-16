@@ -79,7 +79,7 @@ export function Breadcrumb({ items, dark = false }: { items: { label: string; to
       <ol className={`flex flex-wrap items-center gap-x-2 ${dark ? "text-white/80" : "text-muted"}`}>
         {items.map((it, i) => (
           <li key={it.label} className="flex items-center gap-2">
-            {it.to ? <Link to={it.to} className={`inline-flex min-h-[44px] items-center font-bold ${dark ? "text-white" : "text-navy"} underline-offset-4 hover:underline`}>{it.label}</Link> : <span aria-current="page">{it.label}</span>}
+            {it.to ? <Link to={it.to} className={`inline-flex min-h-[44px] items-center font-bold ${dark ? "text-white" : "text-navy"}`}>{it.label}</Link> : <span aria-current="page">{it.label}</span>}
             {i < items.length - 1 && <span aria-hidden="true">/</span>}
           </li>
         ))}

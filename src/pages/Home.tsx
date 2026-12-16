@@ -81,9 +81,9 @@ export default function Home() {
         <div className="wrap">
           <dl className="card grid grid-cols-4 divide-x divide-line !shadow-[0_20px_50px_rgb(16_59_92/0.15)] hover:!translate-y-0 ">
             {stats.map(([v, l, s]) => (
-              <div key={l} className="min-w-0 px-1 py-5 text-center sm:px-4 lg:px-6 lg:py-6">
-                <dt className="font-display text-[clamp(0.9rem,3.9vw,2.6rem)] sm:text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-none text-navy">{v}</dt>
-                <dd className="mt-2 text-xs leading-snug text-muted sm:text-base"><span className="sm:hidden">{s}</span><span className="hidden sm:inline">{l}</span></dd>
+              <div key={l} className="min-w-0 px-1 py-4 text-center sm:px-4 sm:py-3 lg:px-6 lg:py-3.5">
+                <dt className="font-display text-[clamp(0.9rem,3.9vw,2.6rem)] sm:text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-none text-navy">{v}</dt>
+                <dd className="mt-1.5 text-xs leading-snug text-muted sm:mt-1 sm:text-[0.95rem]"><span className="sm:hidden">{s}</span><span className="hidden sm:inline">{l}</span></dd>
               </div>
             ))}
           </dl>
@@ -135,7 +135,7 @@ export default function Home() {
                 <IconTile name={s.icon} />
                 <h3 className="mt-2 break-words text-[0.7rem] leading-tight hyphens-auto sm:mt-5 sm:text-[1.3rem] sm:leading-snug">{s.title}</h3>
                 <p className="mt-1 flex-1 text-[0.6rem] leading-snug text-muted sm:mt-2 sm:text-base">{s.short}</p>
-                <Link to={`/${s.slug}`} className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[0.65rem] font-bold text-navy underline-offset-4 hover:underline after:absolute after:inset-0 sm:mt-4 sm:gap-2 sm:text-base">
+                <Link to={`/${s.slug}`} className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[0.65rem] font-bold text-navy after:absolute after:inset-0 sm:mt-4 sm:gap-2 sm:text-base">
                   Learn More <span className="sr-only">about {s.title}</span> <Arrow />
                 </Link>
               </Reveal>
@@ -156,7 +156,7 @@ export default function Home() {
                   <h3 className="text-[0.85rem] leading-tight sm:text-2xl">{p.name}</h3>
                   <p className="mt-1 text-[0.65rem] leading-tight sm:text-base font-bold text-teal-text">{p.role}</p>
                   <p className="mt-2 flex-1 text-[0.6rem] leading-snug text-muted sm:mt-3 sm:text-base">{p.summary}</p>
-                  <Link to={`/about#${p.id}`} className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[0.65rem] sm:mt-4 sm:gap-2 sm:text-base font-bold text-navy underline-offset-4 hover:underline">
+                  <Link to={`/about#${p.id}`} className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[0.65rem] sm:mt-4 sm:gap-2 sm:text-base font-bold text-navy">
                     Read {p.short}'s profile <Arrow />
                   </Link>
                 </div>
